@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Fire Guide - Simples</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ffcc00;
+      --text:#e6eef6;
+      --muted:#9fb0c8;
+      --radius:12px;
+      --gap:14px;
+      font-family: Inter, system-ui, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#071029 0%,var(--bg) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:20px;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .app {
+      width:100%;
+      max-width:420px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);
+      position:relative;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    header .logo {
+      width:48px;height:48px;border-radius:10px;
+      background:linear-gradient(135deg,#2b6cb0,#0ea5a3);
+      display:flex;align-items:center;justify-content:center;font-weight:700;
+      box-shadow:0 4px 10px rgba(2,6,23,0.6);
+    }
+    header h1{font-size:18px;margin:0}
+    header p{margin:0;font-size:12px;color:var(--muted)}
+
+    /* screens */
+    .screen{ display:none; padding:10px 0; }
+    .screen.active{ display:block; animation:fade .18s ease both; }
+    @keyframes fade{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:12px;
+      margin-bottom:12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    .btn-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .btn{
+      flex:1 1 48%;
+      min-width:120px;
+      background:transparent;
+      border:2px solid rgba(255,255,255,0.05);
+      padding:10px 12px;
+      border-radius:10px;
+      color:var(--text);
+      font-weight:600;
+      text-align:center;
+      cursor:pointer;
+      transition:all .12s;
+    }
+    .btn:hover{ transform:translateY(-3px) }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent), #ffb84d);
+      color:#061019;
+      border: none;
+      box-shadow: 0 6px 18px rgba(255,204,0,0.12);
+    }
+    .btn.ghost{
+      background:transparent;border:1px dashed rgba(255,255,255,0.03); color:var(--muted);
+    }
+
+    .title{ font-size:16px; margin:6px 0 8px; font-weight:700 }
+    .text{ color:var(--muted); white-space:pre-wrap; line-height:1.4; font-size:14px }
+
+    .back{
+      display:inline-block;margin-top:8px;padding:8px 10px;border-radius:10px;border:none;background:transparent;color:var(--muted);
+      cursor:pointer;font-weight:600;
+    }
+
+    footer{ font-size:12px;color:var(--muted); text-align:center; margin-top:6px }
+
+    /* small screens fix */
+    @media (max-width:360px){
+      .btn{ flex-basis:100% }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" role="application" aria-label="Free Fire Guide">
+    <header>
+      <div class="logo">FF</div>
+      <div>
+        <h1>Free Fire Guide</h1>
+        <p>Site simples — sensi, DPI, armas e configs</p>
+      </div>
+    </header>
+
+    <!-- TELA INICIAL -->
+    <section id="telaInicial" class="screen active" aria-hidden="false">
+      <div class="card">
+        <div class="title">Bem-vindo</div>
+        <div class="text">Escolha uma seção para ver dicas rápidas de Free Fire. Funciona em celular e desktop.</div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnSensi" class="btn primary">Sensibilidade</button>
+        <button id="btnDpi" class="btn">DPI</button>
+        <button id="btnArmas" class="btn">Melhores Armas</button>
+        <button id="btnConfig" class="btn ghost">Configurações</button>
+      </div>
+
+      <div class="card">
+        <div class="title">Dica rápida</div>
+        <div class="text">Salve este arquivo como HTML no seu celular e abra no navegador. Para alterar valores, edite o arquivo.</div>
+      </div>
+    </section>
+
+    <!-- TELA SENSI -->
+    <section id="telaSensi" class="screen" aria-hidden="true">
+      <div class="card">
+        <div class="title">Sensibilidade recomendada</div>
+        <div id="textoSensi" class="text"></div>
+      </div>
+      <button id="voltar1" class="back">← Voltar</button>
+    </section>
+
+    <!-- TELA DPI -->
+    <section id="telaDpi" class="screen" aria-hidden="true">
+      <div class="card">
+        <div class="title">DPI</div>
+        <div id="textoDpi" class="text"></div>
+      </div>
+      <button id="voltar2" class="back">← Voltar</button>
+    </section>
+
+    <!-- TELA ARMAS -->
+    <section id="telaArmas" class="screen" aria-hidden="true">
+      <div class="card">
+        <div class="title">Melhores Armas (exemplos)</div>
+        <div id="textoArmas" class="text"></div>
+      </div>
+      <button id="voltar3" class="back">← Voltar</button>
+    </section>
+
+    <!-- TELA CONFIG -->
+    <section id="telaConfig" class="screen" aria-hidden="true">
+      <div class="card">
+        <div class="title">Configurações</div>
+        <div id="textoConfig" class="text"></div>
+      </div>
+      <button id="voltar4" class="back">← Voltar</button>
+    </section>
+
+    <footer>Feito rápido — quer personalizar? Peça e eu ajusto!</footer>
+  </main>
+
+  <script>
+    /* Funções pra mudar de tela (como no App Lab) */
+    function setScreen(id){
+      const screens = document.querySelectorAll('.screen');
+      screens.forEach(s => {
+        if (s.id === id){
+          s.classList.add('active');
+          s.setAttribute('aria-hidden','false');
+        } else {
+          s.classList.remove('active');
+          s.setAttribute('aria-hidden','true');
+        }
+      });
+      // console
+      console.log('setScreen ->', id);
+    }
+
+    function safeSetText(id, text){
+      const el = document.getElementById(id);
+      if (!el){
+        console.warn('Elemento não encontrado:', id);
+        return;
+      }
+      el.innerText = text;
+    }
+
+    // conectar botões (IDs iguais aos que usamos antes)
+    document.getElementById('btnSensi').addEventListener('click', () => setScreen('telaSensi'));
+    document.getElementById('btnDpi').addEventListener('click', () => setScreen('telaDpi'));
+    document.getElementById('btnArmas').addEventListener('click', () => setScreen('telaArmas'));
+    document.getElementById('btnConfig').addEventListener('click', () => setScreen('telaConfig'));
+
+    // botões voltar
+    document.getElementById('voltar1').addEventListener('click', () => setScreen('telaInicial'));
+    document.getElementById('voltar2').addEventListener('click', () => setScreen('telaInicial'));
+    document.getElementById('voltar3').addEventListener('click', () => setScreen('telaInicial'));
+    document.getElementById('voltar4').addEventListener('click', () => setScreen('telaInicial'));
+
+    // conteúdo padrão
+    safeSetText('textoSensi',
+`• Geral: 98
+• Mira Vermelha: 88
+• 2x: 86
+• 4x: 81
+• Mira AWM: 44
+Dica: ajuste aos poucos e teste em treino.`);
+
+    safeSetText('textoDpi',
+`Use DPI entre 420 e 600.
+DPI alto ajuda mira fina, DPI baixo melhora controle.
+Combine com sensibilidade do jogo.`);
+
+    safeSetText('textoArmas',
+`M4A1 / SCAR — versáteis para média distância
+MP40 — ótima tiro rápido em curta distância
+AWM — sniper de alta potência
+M1014 — bom para curtas distâncias em close
+Experimente e escolha a que se adapta ao seu estilo.`);
+
+    safeSetText('textoConfig',
+`• Botão de atirar: 42 (exemplo)
+• HUD: deixe os botões principais perto do polegar
+• Sensibilidade: ajuste conforme seu DPI
+Salve configurações e teste no treino.`);
+
+    // pequena verificação caso algo esteja faltando
+    window.addEventListener('load', () => {
+      const need = ['telaInicial','telaSensi','telaDpi','telaArmas','telaConfig'];
+      for (const id of need){ if (!document.getElementById(id)) console.warn('Tela faltando:', id); }
+    });
+  </script>
+</body>
+</html>
